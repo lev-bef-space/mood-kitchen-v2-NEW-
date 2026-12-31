@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mood Kitchen — рецепты под ваше настроение. Выбирайте блюда, сохраняйте любимое и готовьте с удовольствием." />
+    <title>Mood Kitchen — готовьте под настроение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#" aria-label="Mood Kitchen — на главную">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C12 4.7 6.8 7.8 6.8 13.2c0 2.5 1.8 4.3 4.2 4.3 5.4 0 8.3-5.7 8.5-13Z" fill="currentColor"/><path d="M4 20c2.2-5.1 5.7-8.4 10.8-10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>mood<span class="logo-accent">kitchen</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#moods">Настроения</a>
+          <a href="#recipes">Рецепты</a>
+          <a href="#how-it-works">Как это работает</a>
+        </nav>
+        <div class="header-actions">
+          <button class="favorites-nav" id="favorites-nav" type="button" aria-label="Показать избранные рецепты">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span class="favorites-count" id="favorites-count">0</span>
+          </button>
+          <button class="button button-dark button-small" id="random-recipe" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Случайный рецепт
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Кухня, которая понимает вас</p>
+          <h1>Готовьте то, что <em>чувствуете</em></h1>
+          <p class="hero-text">Выберите настроение — мы подберём блюда, которые сделают обычный день вкуснее. От уютного ужина до маленького праздника.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#moods">Выбрать настроение
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-ghost" href="#recipes">Все рецепты</a>
+          </div>
+          <div class="hero-stats" aria-label="Сводка по сайту">
+            <div><strong>14</strong><span>рецептов</span></div>
+            <div><strong>6</strong><span>настроений</span></div>
+            <div><strong>∞</strong><span>вкусных моментов</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Ароматный овощной суп с зеленью" />
+            <span class="hero-sticker" aria-hidden="true">сделано<br />с любовью</span>
+          </div>
+          <div class="hero-floating-card">
+            <span class="floating-emoji" aria-hidden="true">🍲</span>
+            <div><span>Идея для вечера</span><strong>Тыквенный крем-суп</strong></div>
+            <span class="floating-time">30 мин</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="moods-section container" id="moods">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Начните с чувства</p>
+            <h2>Какое сейчас настроение?</h2>
+          </div>
+          <p>Не нужно придумывать специальный повод.<br />Просто выберите, как вы хотите себя почувствовать.</p>
+        </div>
+        <div class="mood-grid" id="mood-list" aria-label="Выбор настроения"></div>
+      </section>
+
+      <section class="recipes-section container" id="recipes">
+        <div class="section-heading recipes-heading">
+          <div>
+            <p class="section-kicker">Ваша кулинарная подборка</p>
+            <h2 id="recipes-title">Рецепты для вашего момента</h2>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+        </div>
+        <div class="recipe-toolbar">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search-input" type="search" placeholder="Найти блюдо или ингредиент" autocomplete="off" />
+          </label>
+          <label class="sort-field">
+            <span class="sr-only">Сортировка рецептов</span>
+            <select id="sort-select">
+              <option value="popular">Сначала популярные</option>
+              <option value="quick">Быстрее всего</option>
+              <option value="calories">Легче по калориям</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </label>
+          <button class="favorites-filter" id="favorites-filter" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Избранное
+          </button>
+        </div>
+        <div class="recipe-grid" id="recipe-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">🍽️</span>
+          <h3>Здесь пока пусто</h3>
+          <p>Попробуйте изменить настроение, поисковый запрос или посмотреть все рецепты.</p>
+          <button class="button button-primary" id="reset-filters" type="button">Сбросить фильтры</button>
+        </div>
+      </section>
+
+      <section class="how-section container" id="how-it-works">
+        <div class="how-card how-card-main">
+          <p class="section-kicker">Просто и вкусно</p>
+          <h2>Три шага до<br />вашего нового любимого блюда</h2>
+          <p>Никаких длинных списков и сложных фильтров. Только вы, еда и хорошее настроение.</p>
+          <a href="#moods">Подобрать рецепт
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="how-steps">
+          <article class="how-step"><span>01</span><div><h3>Выберите настроение</h3><p>Уют, романтика, энергия или лёгкость — ориентируйтесь на своё состояние.</p></div></article>
+          <article class="how-step"><span>02</span><div><h3>Найдите своё блюдо</h3><p>Ищите по названию или ингредиенту и смотрите время приготовления.</p></div></article>
+          <article class="how-step"><span>03</span><div><h3>Сохраните любимое</h3><p>Добавляйте рецепты в избранное, чтобы вернуться к ним в любой момент.</p></div></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="logo footer-logo" href="#"><span>mood<span class="logo-accent">kitchen</span></span></a>
+        <p>Еда связана с нашим настроением. Пусть она делает его лучше.</p>
+        <span>© <span id="current-year"></span> Mood Kitchen</span>
+      </div>
+    </footer>
+
+    <dialog class="recipe-dialog" id="recipe-dialog" aria-label="Подробный рецепт">
+      <button class="modal-close" id="close-dialog" type="button" aria-label="Закрыть рецепт">×</button>
+      <div id="recipe-modal-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
